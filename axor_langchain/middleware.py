@@ -41,6 +41,19 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+try:  # a call the governor refused (axor_wrap.runtime raises it from wrapped tools)
+    from axor_wrap.errors import ToolDenied as _ToolDenied
+except ImportError:  # pragma: no cover - axor-wrap is a dependency; kept for safety
+    _ToolDenied = None  # type: ignore[assignment,misc]
+
+
+def _refusal(exc: Exception) -> str | None:
+    """The words the model gets for a refused call — it is an answer, not a
+    failure: retrying it changes nothing, and raising it ended the whole run."""
+    if _ToolDenied is not None and isinstance(exc, _ToolDenied):
+        return f"axor: refused — {exc.reason}"
+    return None
+
 _log = logging.getLogger("axor.langchain")
 
 
@@ -1549,6 +1562,11 @@ class _AxorGovernanceCore:
                           f"(attempt {attempt}, {latency_ms:.0f}ms)")
                 return result
             except Exception as exc:
+                refused = _refusal(exc)
+                if refused is not None:
+                    if self._verbose:
+                        print(f"[axor] → {tool_name!r} {refused}")
+                    return _HandledError(refused)
                 last_error = exc
                 if self._verbose:
                     print(f"[axor] → {tool_name!r} error "
@@ -1585,6 +1603,11 @@ class _AxorGovernanceCore:
                           f"(attempt {attempt}, {latency_ms:.0f}ms)")
                 return result
             except Exception as exc:
+                refused = _refusal(exc)
+                if refused is not None:
+                    if self._verbose:
+                        print(f"[axor] → {tool_name!r} {refused}")
+                    return _HandledError(refused)
                 last_error = exc
                 if self._verbose:
                     print(f"[axor] → {tool_name!r} error "
