@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.0 — 2026-12-01
+
+A minor bump: the dependency ranges changed. 0.6.1 and 0.6.2 were never
+published; their entries below ship to PyPI for the first time in this release.
+
+### Changed
+- `axor-wrap>=0.4.4,<0.5` (was `>=0.2.2,<0.3`), base and `[plane]` extra alike.
+  0.2.2 was never published, so `pip install 'axor-langchain[plane]'` could not
+  resolve next to the axor-wrap the Control Plane's Connect page installs.
+  No code change: the feeds and the link have the same API in 0.4.4.
+
+### Constraints
+- Pin: `axor-core>=0.10.2,<0.14` (was `<0.13`). Measured against axor-core
+  0.13.1 and axor-wrap 0.4.4 from PyPI: 223 tests pass. Checked end to end with
+  the Connect page's snippet (`wrap_callables` + `AxorMiddleware(sentinel=True,
+  probe=True)`) on a fake chat model against a local plane: the node and its
+  run reach the plane.
+
 ## 0.6.2 — 2026-11-11
 
 ### Added
