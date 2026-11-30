@@ -5,6 +5,14 @@
 A minor bump: the dependency ranges changed. 0.6.1 and 0.6.2 were never
 published; their entries below ship to PyPI for the first time in this release.
 
+### Fixed
+- **A refused tool call no longer ends the run.** A call the governor refused
+  (`ToolDenied` from a wrapped tool) went out of `agent.invoke` as an exception,
+  and was retried first like a failure. It is now the tool's answer to the model,
+  `axor: refused — <reason>`, once, and the agent goes on.
+- `[memory]` resolves: it needs `axor-memory-sqlite>=0.3.1` (0.3.0 pinned
+  `axor-core<0.7`).
+
 ### Changed
 - `axor-wrap>=0.4.4,<0.5` (was `>=0.2.2,<0.3`), base and `[plane]` extra alike.
   0.2.2 was never published, so `pip install 'axor-langchain[plane]'` could not

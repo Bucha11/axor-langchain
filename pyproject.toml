@@ -39,7 +39,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-memory    = ["axor-memory-sqlite>=0.3.0,<0.4"]  # cross-session memory
+memory    = ["axor-memory-sqlite>=0.3.1,<0.4"]  # cross-session memory
 telemetry = ["axor-telemetry>=0.4.0,<0.5"] # anonymous opt-in classifier signals
 plane     = ["axor-wrap[plane]>=0.4.4,<0.5"]  # Control-Plane link (AXOR_PLANE_URL)
 security  = ["axor-probe", "axor-sentinel"]  # health checks + cross-run reputation on the plane
