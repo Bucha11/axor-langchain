@@ -26,11 +26,14 @@ dependencies = [
     # self-consistent — it is THIS change that needs 0.9 as the floor: the new
     # import does not exist before it. Raising the ceiling required the migration.
     # Measured against an installed 0.12.0: 192 tests pass.
-    "axor-core>=0.10.2,<0.13",
+    # 0.13 needs no change here: 223 tests pass against an installed 0.13.1.
+    "axor-core>=0.10.2,<0.14",
     # the shared plane feeds (axor_wrap.observe) and link; core-only at base,
     # so this adds no transport — [plane] does. Its floor (core 0.10.2) is
-    # this package's floor now.
-    "axor-wrap>=0.2.2,<0.3",
+    # this package's floor now. 0.4.4 is the first release on PyPI that has
+    # them (0.2.2 was never published) and the one the console's snippets use;
+    # it allows core <0.14.
+    "axor-wrap>=0.4.4,<0.5",
     "langchain>=1.0.0",
     "langgraph>=1.0.0",
 ]
@@ -38,7 +41,7 @@ dependencies = [
 [project.optional-dependencies]
 memory    = ["axor-memory-sqlite>=0.3.0,<0.4"]  # cross-session memory
 telemetry = ["axor-telemetry>=0.4.0,<0.5"] # anonymous opt-in classifier signals
-plane     = ["axor-wrap[plane]>=0.2.2,<0.3"]  # Control-Plane link (AXOR_PLANE_URL)
+plane     = ["axor-wrap[plane]>=0.4.4,<0.5"]  # Control-Plane link (AXOR_PLANE_URL)
 security  = ["axor-probe", "axor-sentinel"]  # health checks + cross-run reputation on the plane
 experiment = ["axor-eval>=0.2.2"]  # honesty experiments: fault injection + audit
 anthropic = ["langchain-anthropic>=0.3.0"]
