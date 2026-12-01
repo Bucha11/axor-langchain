@@ -8,7 +8,17 @@ from langchain_core.messages import ToolMessage
 
 from axor_langchain.middleware import AxorMiddleware
 from axor_wrap.errors import ToolDenied
-from tests.test_tool_cache import FakeToolCallRequest, _drive_tool
+
+
+class FakeToolCallRequest:  # the ToolCallRequest stand-in test_tool_cache.py uses
+    def __init__(self, tool_call: dict, state: dict | None = None) -> None:
+        self.tool_call = tool_call
+        self.state = state if state is not None else {}
+
+
+def _drive_tool(axor, request, handler):  # noqa: ANN001, ANN202
+    axor._ensure_engines()
+    return axor.wrap_tool_call(request, handler)
 
 
 def _refused(req):  # noqa: ANN001, ANN202 - a wrapped tool the kernel refused
